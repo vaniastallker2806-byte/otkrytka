@@ -1,0 +1,125 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для лучшего друга ❤️</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle, #321020, #09000a);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card {
+    width: 90%;
+    max-width: 550px;
+    padding: 35px 20px;
+    border: 2px solid #ff3434;
+    border-radius: 25px;
+    background: #160d19;
+    box-shadow: 0 0 35px #ff222277;
+    animation: appear .7s;
+}
+
+h1 { color: #ff4949; font-size: 34px; }
+p { font-size: 20px; }
+
+button {
+    background: #ff3434;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 25px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+input {
+    padding: 14px;
+    width: 85%;
+    border-radius: 10px;
+    border: none;
+    font-size: 18px;
+    text-align: center;
+}
+
+.hidden { display: none; }
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="slide1">
+    <h1>❤️ Для лучшего друга ❤️</h1>
+    <p>У меня есть кое-что для тебя...</p>
+    <h2>🤝 БРАТ</h2>
+    <button onclick="show(2)">Открыть</button>
+</div>
+
+<div class="card hidden" id="slide2">
+    <h1>🔐 Секретный код</h1>
+    <p>Введи пароль, чтобы продолжить!</p>
+    <input id="password" placeholder="Введи код">
+    <br>
+    <button onclick="check()">Войти</button>
+    <p id="error"></p>
+</div>
+
+<div class="card hidden" id="slide3">
+    <h1>ТЫ ЕБАНАТ 😂</h1>
+    <h1>И ГАНДОН 🤣</h1>
+    <p>НО МОЙ ❤️</p>
+    <button onclick="show(4)">Дальше</button>
+</div>
+
+<div class="card hidden" id="slide4">
+    <h1>😂 Брат!</h1>
+    <p>Ты тот самый придурок, без которого было бы скучно!</p>
+    <button onclick="show(5)">Финал</button>
+</div>
+
+<div class="card hidden" id="slide5">
+    <h1>❤️ ДРУЗЬЯ НАВЕЧНО ❤️</h1>
+    <p>Ты не просто друг, ты настоящий брат!</p>
+    <h2>🤝 БРАТСТВО НАВСЕГДА 🤝</h2>
+    <button onclick="location.reload()">Сначала</button>
+</div>
+
+<script>
+function show(n) {
+    document.querySelectorAll('.card').forEach(
+        el => el.classList.add('hidden')
+    );
+    document.getElementById('slide' + n).classList.remove('hidden');
+}
+
+function check() {
+    let code = document.getElementById('password').value
+        .trim().toUpperCase().replace(/\s/g, '');
+
+    if (code === 'ХОТВИЛС') {
+        show(3);
+    } else {
+        document.getElementById('error').textContent =
+            'Неверный код 😂 Попробуй ещё!';
+    }
+}
+</script>
+
+</body>
+</html>
